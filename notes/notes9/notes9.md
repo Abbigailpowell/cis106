@@ -105,7 +105,6 @@ The double greater-than symbol (`>>`) is used to append output to an existing fi
 
     * `ls -la >> report.txt`
 
+* Adds the Honda search results to the bottom of a file.
 
-Adds the Honda search results to the bottom of a file.
-
-`grep "Honda" cars.csv >> report.txt`
+    * `grep "Honda" cars.csv >> report.txt`
