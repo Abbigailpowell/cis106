@@ -23,75 +23,86 @@ The command used to find the IP address is: `hostname -I`
 * **Formula/Syntax**: `sudo ufw + option + argument`
 
 * **Examples**:
-    * How do you check if the Firewall is running?
-        * By using the command `sudo ufw status`
-    * How do you disable the Firewall?
-        * By using the command `sudo ufw disable`
-    * How do you add Apache to the Firewall?
-        * By using the command `sudo ufw allow 'Apache'`
+
+- **Check if the Firewall is running:**
+  - Command: `sudo ufw status`
+  - Description: Displays whether the firewall is active or inactive.
+
+- **Disable the Firewall:**
+  - Command: `sudo ufw disable`
+  - Description: Turns off the UFW firewall.
+
+- **Add Apache to the Firewall:**
+  - Command: `sudo ufw allow 'Apache'`
+  - Description: Allows Apache web server traffic through the firewall.
 
 ## 5. What different commands do we use to work with Apache?
 
 **1. What is the command you use to check if Apache is running?**
 * The command is: `sudo systemctl status apache2`
 
+- **Description:** Checks whether Apache is running.
+
 ![Apache active](d2run.png)
 
 **2. What is the command you use to stop Apache?**
 * The command is: `sudo systemctl stop apache2`
+
+- **Description:** Stops the Apache web server.
 
 ![Apache stop](d2stop.png)
 
 **3. What is the command you use to restart Apache?**
 * The command is: `sudo systemctl restart apache2`
 
+- **Description:** Restarts the Apache web server.
+
 ![Apache restart](d2restart.png)
 
 **4. What is the command used to test Apache configuration?**
 * The command is: `sudo apachectl configtest`
+
+- **Description:** Checks Apache configuration files for syntax errors.
+
 
 ![Configuration](d2config.png)
 
 **5. What is the command used to check the installed version of Apache?**
 * The command is: `apache2 -v`
 
+- **Description:** Displays the installed Apache version.
+
 ![Apache version](d2version.png)
 
-6. What are some common configuration files for Apache?
+**6. What are some common configuration files for Apache?**
 
-Main configuration file: /etc/apache2/apache2.conf
+- Main configuration file: `/etc/apache2/apache2.conf`
+- Available modules: `/etc/apache2/mods-available/`
+- Enabled modules: `/etc/apache2/mods-enabled/`
+- Available websites: `/etc/apache2/sites-available/`
+- Enabled websites: `/etc/apache2/sites-enabled/`
+- Ports configuration: `/etc/apache2/ports.conf`
 
-Ports configuration: /etc/apache2/ports.conf
+**7. Where does Apache store logs?**
 
-Available websites: /etc/apache2/sites-available/
+Apache stores its log files in the following directory:
 
-Enabled websites: /etc/apache2/sites-enabled/
+`/var/log/apache2/`
 
-Available modules: /etc/apache2/mods-available/
-
-Enabled modules: /etc/apache2/mods-enabled/
-
-
-
-7. Where does Apache store logs?
-
-The directory is: /var/log/apache2/
-
-Description: This directory stores Apache log files.
-
-access.log records website requests and visits.
-
-error.log records errors and problems with Apache.
+- `access.log`: Records website requests and visits.
+- `error.log`: Records errors and problems with Apache.
 
 
-8. What are some basic commands we can use to review logs?
+**8. What are some basic commands we can use to review logs?**
 
-sudo cat /var/log/apache2/access.log – Displays website access logs.
+`sudo cat /var/log/apache2/error.log` – Displays Apache error logs.
 
-sudo cat /var/log/apache2/error.log – Displays Apache error logs.
+![log](d2log1.png)
 
-sudo tail /var/log/apache2/error.log – Displays the most recent error messages.
+`sudo tail /var/log/apache2/error.log `– Displays the most recent error messages.
 
-sudo tail -f /var/log/apache2/error.log – Continuously displays new error messages.
+![log](d2log2.png)
 
-sudo journalctl -u apache2 – Displays Apache service logs.
+`sudo journalctl -u apache2 `– Displays Apache service logs.
+
+![log](d2log3.png)
