@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>deliverable1.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="deliverable-1">Deliverable 1</h1>
+<h3 id="1-what-is-a-web-server">1. What is a web server?</h3>
+<p>A web server is software that stores, processes, and delivers website content to users through the internet. When someone visits a website, their browser sends a request to the web server. The server responds by sending website files, such as HTML, CSS, and images, back to the browser. Apache is one example of web server software. It allows computers to host websites and make them available to others.</p>
+<h3 id="2-what-are-some-different-web-server-applications">2. What are some different web server applications?</h3>
+<h4 id="application-1-apache-http-server">Application 1: Apache HTTP Server</h4>
+<p>Apache HTTP Server is a free, open-source web server developed by the Apache Software Foundation. It is used to host websites and deliver web pages to users. Apache supports different features, including security, website configuration, and additional modules.</p>
+<ul>
+<li><strong>Website:</strong> https://httpd.apache.org/</li>
+<li><strong>Available for:</strong> Linux, Windows, macOS, and most Unix-like systems</li>
+<li><strong>Latest Version:</strong> Apache HTTP Server 2.4.71 https://httpd.apache.org/download.cgi#apache24</li>
+</ul>
+<h4 id="application-2-nginx">Application 2: NGINX</h4>
+<p>NGINX is an open-source web server that can also work as a reverse proxy, content cache, and load balancer. It is known for its flexibility, high performance, and low use of computer resources. NGINX can also handle TCP and UDP connections and work as a mail proxy server.</p>
+<p><strong>Website:</strong> https://nginx.org/en/
+<strong>Availability:</strong> Linux, Windows, macOS, FreeBSD, and other operating systems.
+<strong>Latest Version:</strong></p>
+<ul>
+<li>Mainline: 1.31.10</li>
+<li>Stable: 1.30.8
+https://nginx.org/en/download.html</li>
+</ul>
+<h4 id="application-3-microsoft-internet-information-services-iis">Application 3: Microsoft Internet Information Services (IIS)</h4>
+<p>Internet Information Services (IIS) is a web server developed by Microsoft. It allows users and organizations to host websites and web applications. IIS works with Windows and includes tools for managing websites, security, and server settings.</p>
+<ul>
+<li><strong>Website:</strong> https://www.iis.net/</li>
+<li><strong>Available for:</strong> Microsoft Windows and Windows Server.</li>
+<li><strong>Latest Version:</strong> IIS 10.0 https://www.iis.net/downloads</li>
+</ul>
+<h3 id="3-what-is-virtualization">3. What is virtualization?</h3>
+<p>Virtualization is a technology that allows one physical computer to run multiple virtual computers. Each virtual computer can have its own operating system, memory, storage, and other resources.</p>
+<h3 id="4-what-is-virtualbox">4. What is VirtualBox?</h3>
+<p>VirtualBox is a virtualization program developed by Oracle. It allows users to create and run virtual machines on their computers.</p>
+<h3 id="5-what-is-a-virtual-machine">5. What is a virtual machine?</h3>
+<p>A virtual machine (VM) is a computer created through virtualization software. It acts like a physical computer but runs virtually using the resources of the actual computer. A virtual machine can have its own operating system, memory, processor resources, and virtual hard drive.</p>
+<h3 id="6-in-the-context-of-virtualization-what-does-host-machine-and-guest-machine-mean">6. In the context of virtualization, what does host machine and guest machine mean?</h3>
+<ul>
+<li>
+<p><strong>Host Machine:</strong> The physical computer that runs the virtualization software. It provides the hardware resources needed to operate virtual machines.</p>
+</li>
+<li>
+<p><strong>Guest Machine:</strong> The virtual computer running inside the host machine. It has its own operating system and uses resources provided by the host.</p>
+</li>
+</ul>
+<h3 id="7-what-is-debian">7. What is Debian?</h3>
+<p>Debian is a free and open-source operating system based on Linux. It is developed and maintained by a community of volunteers and software developers.</p>
+<h3 id="8-what-is-a-firewall">8. What is a firewall?</h3>
+<p>A firewall is a security system that monitors and controls incoming and outgoing network traffic. It helps protect computers and networks by allowing or blocking connections based on security rules. Firewalls are important because they help prevent unauthorized access to a system.</p>
+<h3 id="9-what-is-ssh">9. What is SSH?</h3>
+<p>SSH stands for Secure Shell. It is a network protocol that allows users to securely connect to and control another computer over a network. SSH encrypts the connection so that information exchanged between the two computers is protected.</p>
+<p>The default SSH port is 22.</p>
+<h3 id="10-what-is-an-ip-address">10. What is an IP address?</h3>
+<p>An IP address (Internet Protocol address) is a numerical address assigned to a device on a network. It is used to identify devices and allow them to communicate with each other. There are two main types of IP addresses,</p>
+<ul>
+<li><strong>IPv4:</strong> Uses four numbers separated by periods. Example: <code>192.168.1.10</code>.</li>
+<li><strong>IPv6:</strong> Uses a longer hexadecimal format to provide a much larger number of available addresses.</li>
+</ul>
+<h3 id="11-what-is-a-network-mask">11. What is a network mask?</h3>
+<p>A network mask, also called a subnet mask, is used to identify which part of an IP address represents the network and which part represents an individual device.</p>
+<h3 id="12-what-is-a-port-in-the-context-of-networkingcomputers">12. What is a port? (In the context of networking/computers)</h3>
+<p>A port is a number used by a computer to identify a specific service or application communicating over a network . Different applications use different port numbers to receive network connections.
+Some common examples:</p>
+<ul>
+<li><strong>Port 22:</strong> SSH.</li>
+<li><strong>Port 80:</strong> HTTP (regular web traffic).</li>
+<li><strong>Port 443:</strong> HTTPS (secure web traffic).</li>
+</ul>
+<h3 id="13-what-is-port-forwarding">13. What is port forwarding?</h3>
+<p>Port forwarding is a networking technique that directs incoming network traffic from one port to another destination.</p>
+<h3 id="14-what-is-localhost-in-the-context-of-networkingcomputers">14. What is localhost? (In the context of networking/computers)</h3>
+<p>Localhost is a hostname that refers to the computer currently being used. It allows a computer to communicate with itself instead of connecting to another computer over a network. Localhost is commonly used when testing websites and network applications.</p>
+<h3 id="15-what-does-this-ip-address-represent-127001">15. What does this IP address represent: 127.0.0.1?</h3>
+<p>The IP address <code>127.0.0.1</code> is the IPv4 loopback address. It refers to the computer itself. It is used when a computer needs to communicate with its own network services. This address is also associated with the hostname localhost.</p>
+<h3 id="16-what-is-git">16. What is Git?</h3>
+<p>Git is a free, open-source version control system used to track changes made to files and projects. It allows users to save different versions of their work, review previous changes, and work with other people on the same project.</p>
+<h3 id="17-what-is-github">17. What is GitHub?</h3>
+<p>GitHub is an online platform used to store, manage, and share projects that use Git. It allows users to upload repositories, track project changes, collaborate with others, and keep their work available online.</p>
+<h2 id="concepts-i-did-not-understand">Concepts I Did Not Understand</h2>
+<h3 id="systemctl">Systemctl</h3>
+<p>Systemctl is a command used in Linux to manage system services. It can start, stop, restart, and check the status of services.</p>
+<p>For example, <code>systemctl status apache2</code> can be used to check whether the Apache web server is running.</p>
+
+</body>
+</html>
